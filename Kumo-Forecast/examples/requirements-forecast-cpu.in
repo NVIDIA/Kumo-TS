@@ -1,0 +1,16 @@
+# Direct pins for the CPU kernel of m5_forecasting.ipynb and m5_feature_attribution.ipynb (Python 3.12).
+# uv generates requirements-forecast-cpu.txt from this file, with every package pinned and hash-checked, for Linux, macOS and Windows.
+# Do not edit that file by hand. Regenerate it from this folder (Kumo-Forecast/examples) with:
+#   uv pip compile requirements-forecast-cpu.in --universal --python-version 3.12 --generate-hashes --annotation-style line -o requirements-forecast-cpu.txt
+
+# The notebooks read a saved run; they import neither the Kumo-Forecast SDK nor the model.
+# These four versions match Kumo-Forecast/uv.lock.
+numpy==1.26.4
+pandas==2.3.3
+python-dateutil==2.9.0.post0
+matplotlib==3.10.8
+
+# The Jupyter kernel, and nbconvert to run the notebooks headless.
+# nbconvert 7.18.0 avoids PYSEC-2026-1691, PYSEC-2026-2229, PYSEC-2026-2230 and GHSA-9754-6rhw-gj3h, which affect 7.16.6.
+ipykernel==7.4.0
+nbconvert==7.18.0

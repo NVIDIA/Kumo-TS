@@ -136,6 +136,20 @@ Exact runtime requirements are declared in each package’s `pyproject.toml`; `u
 - Run [`Kumo-Anomaly/examples/quick_example.py`](Kumo-Anomaly/examples/quick_example.py) for an end-to-end example with synthetic or custom datasets
 - Fine-tune on normal windows from your own CSV with [`Kumo-Anomaly/examples/finetune_example.py`](Kumo-Anomaly/examples/finetune_example.py)
 
+## Examples
+
+Three notebooks show what the models can explain.
+They need a saved run that you make yourself with the SDK, its pretrained checkpoint and the dataset, preferably on a CUDA GPU: the repository ships no run, no outputs and no script that makes one.
+With a run saved, each notebook computes its results on a CPU, with no GPU or model download.
+
+- [`Kumo-Forecast/examples/m5_forecasting.ipynb`](Kumo-Forecast/examples/m5_forecasting.ipynb) reads a Kumo-Forecast run on daily unit sales for one Walmart item in one store, scores Kumo direct and Kumo DARR against a weekly baseline, and shows which earlier dates mattered most for a forecast day you pick.
+- [`Kumo-Forecast/examples/m5_feature_attribution.ipynb`](Kumo-Forecast/examples/m5_feature_attribution.ipynb) explains the Kumo direct forecast from the same run by input: how much past sales, price, SNAP benefit days and calendar events each influenced it, from the first forecast day to the last.
+- [`Kumo-Anomaly/examples/mtsbench_anomaly_detection.ipynb`](Kumo-Anomaly/examples/mtsbench_anomaly_detection.ipynb) reads a Kumo-Anomaly run on NASA Mars Science Laboratory telemetry and compares an alert on the labeled anomaly with a false alert, showing the signals, the anomaly score, the threshold and the channels that contributed most.
+
+Not sure which one to open? [`docs/explainability.md`](docs/explainability.md) matches each question to a notebook, explains each kind of explanation, and shows how to check it against the SDK.
+For the two M5 notebooks, "Input files: the run folder" in `m5_forecasting.ipynb` gives the files the run must hold, where the data and the model come from, and the SDK steps that make each file; for the anomaly notebook, its "Before you run it" section does.
+The "Before you run it" sections of `m5_forecasting.ipynb` and the anomaly notebook give the commands that create each CPU kernel.
+
 ## Capabilities
 
 | Module | Status | Description |
@@ -166,6 +180,10 @@ Kumo-TS/
 │   ├── integrated_gradients.py  # Embedding Integrated Gradients
 │   ├── examples/
 │   │   ├── finetune_example.py  # CSV fine-tuning example
+│   │   ├── m5_forecasting.ipynb           # Forecast accuracy and the earlier dates that mattered, from a saved run
+│   │   ├── m5_feature_attribution.ipynb   # Which inputs mattered for the same forecast
+│   │   ├── requirements-forecast-cpu.in   # CPU kernel pins for both M5 notebooks
+│   │   ├── requirements-forecast-cpu.txt  # Hash-pinned lock generated from the .in file
 │   │   └── tests/               # Fine-tuning example tests
 │   └── sdk/
 │       ├── forecasting.py       # Core perform_forecasting() implementation
@@ -193,8 +211,13 @@ Kumo-TS/
 │   └── examples/                # Usage examples and datasets
 │       ├── quick_example.py     # Complete example (synthetic + custom data)
 │       ├── finetune_example.py  # CSV fine-tuning example
+│       ├── mtsbench_anomaly_detection.ipynb  # Explains an alert from a saved run
+│       ├── requirements-anomaly-cpu.in       # CPU kernel pins for that notebook
+│       ├── requirements-anomaly-cpu.txt      # Hash-pinned lock generated from the .in file
 │       ├── datasets/            # Sample datasets and documentation
 │       └── tests/               # Example tests
+├── docs/
+│   └── explainability.md        # Which example notebook answers which question
 └── Makefile                     # Linting and formatting commands
 ```
 

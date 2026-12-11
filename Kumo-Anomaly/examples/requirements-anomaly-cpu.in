@@ -1,0 +1,16 @@
+# Direct pins for the CPU kernel of mtsbench_anomaly_detection.ipynb (Python 3.12).
+# uv generates requirements-anomaly-cpu.txt from this file, with every package pinned and hash-checked, for Linux, macOS and Windows.
+# Do not edit that file by hand. Regenerate it from this folder (Kumo-Anomaly/examples) with:
+#   uv pip compile requirements-anomaly-cpu.in --universal --python-version 3.12 --generate-hashes --annotation-style line -o requirements-anomaly-cpu.txt
+
+# The notebook reruns two Kumo-Anomaly SDK steps on a saved run, without the model.
+# scipy and scikit-learn are needed by Kumo-Anomaly's utils/adaptive_threshold.py, which sdk/thresholds.py imports.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.11.1
+
+# The Jupyter kernel, and nbconvert to run the notebook headless.
+ipykernel==7.4.0
+nbconvert==7.18.0
